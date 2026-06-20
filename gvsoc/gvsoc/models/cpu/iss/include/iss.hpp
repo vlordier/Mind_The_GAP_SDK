@@ -38,6 +38,7 @@
 #include "rvXgap9.hpp"
 #include "rvXint64.hpp"
 #include "rnnext.hpp"
+#include "rvXnna.hpp"
 #include "pulp_nn.hpp"
 
 #endif

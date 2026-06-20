@@ -623,6 +623,12 @@ class R5(Instr):
             self.args = [   OutReg(0, Const(1)),
                             SignedImm(0, Ranges([[3, 3, 1], [11, 1, 4], [2, 1, 5], [7, 1, 6], [6, 1, 7], [9, 2, 8], [8, 1, 10], [12, 1, 11]])),
                         ]
+        elif format == 'RRE':
+            self.args = [   OutReg(0, Range(7,  5)),
+                            InReg (0, Range(15, 5)),
+                            InReg (1, Range(20, 5)),
+                            UnsignedImm(0, Range(25, 7)),
+                        ]
         else:
             raise Exception('Undefined format: %s' % format)
 
@@ -2035,4 +2041,14 @@ int64 = IsaSubset('int64',
     R5('p.mulu.d',   'R2x32_W64',      '0111001 ----- ----- 101 ----- 0110011'),
     R5('p.mulsh.d',  'R2x32_W64',      '0111001 ----- ----- 110 ----- 0110011'),
     R5('p.muluh.d',  'R2x32_W64',      '0111001 ----- ----- 111 ----- 0110011'),
+])
+nna_ext = IsaSubset('nna',
+[
+    R5('p.oprod',  'RRE', '------- ----- ----- 000 ----- 0001011', mapTo='nna_oprod'),
+    R5('p.reduce', 'RRE', '------- ----- ----- 001 ----- 0001011', mapTo='nna_reduce'),
+    R5('p.svd',    'RRE', '------- ----- ----- 010 ----- 0001011', mapTo='nna_svd'),
+    R5('p.vec',    'RRE', '------- ----- ----- 011 ----- 0001011', mapTo='nna_vector'),
+    R5('p.sort',   'RRE', '------- ----- ----- 100 ----- 0001011', mapTo='nna_sort'),
+    R5('p.cordic', 'RRE', '------- ----- ----- 101 ----- 0001011', mapTo='nna_cordic'),
+    R5('p.fir',    'RRE', '------- ----- ----- 110 ----- 0001011', mapTo='nna_fir'),
 ])

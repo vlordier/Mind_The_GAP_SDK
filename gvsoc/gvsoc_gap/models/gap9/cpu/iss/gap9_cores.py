@@ -34,6 +34,7 @@ class Gap9_core(Riscv_core):
                 IsaDecodeTree('f', [rv32f]),
                 IsaDecodeTree('sfloat', [Xf16, Xf16alt, Xfvec]),
                 IsaDecodeTree('gap9', [gap9]),
+                IsaDecodeTree('nna', [nna_ext]),
                 IsaDecodeTree('int64', [int64]),
             ]
         )
